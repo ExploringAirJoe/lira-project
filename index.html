@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LiRA 是基于 ManiSkill 的机器人操作策略光照鲁棒性评测框架。">
+  <title>LiRA · 机器人操作策略光照鲁棒性评测</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="./">Li<span>R</span>A</a>
+      <nav aria-label="站点导航">
+        <a href="#demo">场景演示</a>
+        <a href="#protocol">评测方法</a>
+        <a href="#start">快速开始</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="intro">
+          <p class="eyebrow">LiRA / ROBOT MANIPULATION BENCHMARK</p>
+          <h1>光照变了，<br>机器人还能<br>完成任务吗？</h1>
+          <p class="summary">LiRA 用可复现的光照与材质扰动，衡量机器人操作策略在视觉条件变化下的表现。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#start">运行一次评测</a>
+          </div>
+        </div>
+        <section class="demo" id="demo" aria-labelledby="demo-title">
+          <div class="demo-header">
+            <h2 id="demo-title">场景对照</h2>
+            <span>Piper · ManiSkill</span>
+          </div>
+          <div class="controls" id="demo-controls" hidden>
+            <label>扰动场景
+              <select id="scenario">
+                <option value="stack">叠方块 · 全局光色</option>
+                <option value="eggplant">茄子入锅 · 聚焦高光</option>
+                <option value="carrot">胡萝卜上盘 · 场景变暗</option>
+              </select>
+            </label>
+            <label>扰动强度
+              <select id="magnitude">
+                <option value="low">低</option>
+                <option value="middle">中</option>
+                <option value="high" selected>高</option>
+              </select>
+            </label>
+          </div>
+          <div class="frames">
+            <figure>
+              <img id="baseline" src="./assets/stack-baseline.jpg" width="640" height="480" alt="叠方块场景的基准光照">
+              <figcaption><span></span>基准光照</figcaption>
+            </figure>
+            <figure>
+              <img id="perturbed" src="./assets/stack-high.jpg" width="640" height="480" alt="叠方块场景的高强度全局光色扰动">
+              <figcaption><span></span>扰动光照</figcaption>
+            </figure>
+          </div>
+          <p class="demo-note">两张图使用相同的初始布局和相机，只改变光照。</p>
+        </section>
+      </div>
+    </section>
+    <section class="coverage" aria-label="评测覆盖范围">
+      <dl class="container stats">
+        <div><dt>操作任务</dt><dd>9</dd></div>
+        <div><dt>光照维度</dt><dd>27</dd></div>
+        <div><dt>材质维度</dt><dd>4</dd></div>
+        <div><dt>多维度配置</dt><dd>9</dd></div>
+      </dl>
+    </section>
+    <section class="container protocol" id="protocol">
+      <div class="section-intro">
+        <p class="eyebrow">EVALUATION PROTOCOL</p>
+        <h2>同一个任务，两种视觉条件</h2>
+        <p>基准与扰动场景通过同一个 <code>case_seed</code> 配对，可以逐例比较策略表现。</p>
+      </div>
+      <ol class="steps">
+        <li><h3>复现初始状态</h3><p>选择任务、机器人和舞台，用相同种子复现物体布局与策略随机状态。</p></li>
+        <li><h3>改变视觉条件</h3><p>调节光源颜色、方向或强度，也可以修改材质的粗糙度和金属度。</p></li>
+        <li><h3>比较策略表现</h3><p>统计基准与扰动下的成功率，或用同一组场景对比两种策略。</p></li>
+      </ol>
+    </section>
+    <section class="quickstart" id="start">
+      <div class="container quickstart-inner">
+        <div>
+          <p class="eyebrow">QUICK START</p>
+          <h2>跑一组方向光评测</h2>
+          <p>准备好 LiRA 环境、任务资产和 OpenVLA 权重后，在仓库根目录运行示例。</p>
+        </div>
+        <div class="terminal">
+          <div class="terminal-header">
+            <span>Bash</span>
+            <button type="button" id="copy" hidden>复制命令</button>
+          </div>
+          <pre><code id="command">python scripts/evaluate_single.py \
+  --task spoon \
+  --robot widowx \
+  --policy openvla \
+  --lighting-dimension direct_direction</code></pre>
+          <span class="sr-only" id="copy-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="./">Li<span>R</span>A</a>
+    </div>
+  </footer>
+</body>
+</html>
